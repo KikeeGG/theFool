@@ -6,9 +6,12 @@ Es una app web instalable (PWA): no necesita App Store, Mac ni cuenta de desarro
 
 ## Cómo funciona
 
-1. **En el ordenador**, en tiktok.com → tu perfil → Favoritos → Sonidos, pulsas el marcador **the fool · sincronizar**. Descarga los sonidos nuevos (audio original, título, autor y portada) en un único `the-fool-AAAA-MM-DD.zip`.
-2. **En el iPhone**, abres la app → menú (tres rayas) → **Importar audios** → eliges ese zip.
-3. Los audios quedan guardados dentro de la app y se escuchan sin conexión, con controles en la pantalla bloqueada y en los auriculares.
+1. **En el ordenador**, en tiktok.com con tu sesión iniciada, pulsas el marcador **the fool · sincronizar**. Lee tus sonidos guardados (los mismos que ves en la app de TikTok) y descarga `the-fool-lista-FECHA.json` solo con los nuevos.
+2. **Justo después**, doble clic en `pc/the-fool.bat` (Windows). Descarga cada audio original y su portada, y crea `the-fool-FECHA.zip` en Descargas. Hay que hacerlo enseguida: los enlaces de audio de TikTok caducan.
+3. **En el iPhone**, abres la app → menú (tres rayas) → **Importar audios** → eliges ese zip.
+4. Los audios quedan guardados dentro de la app y se escuchan sin conexión, con controles en la pantalla bloqueada y en los auriculares.
+
+> Por qué hay un paso en Windows: la web de TikTok no deja que una página descargue la mayoría de esos audios (bloqueo CORS del servidor de audio). Un programa normal del ordenador sí puede.
 
 ## Contenido del repositorio
 
@@ -20,6 +23,7 @@ Es una app web instalable (PWA): no necesita App Store, Mac ni cuenta de desarro
 | `sw.js` | Guarda la app en caché para que abra sin conexión. |
 | `boton.html` | Página para instalar el marcador **the fool · sincronizar** en Chrome. |
 | `herramientas/sync.js` | Código legible del marcador. |
+| `pc/the-fool.bat`, `pc/descargar.ps1` | Descargador para Windows: de la lista al zip. |
 | `herramientas/generar_boton.py` | Regenera `boton.html` después de cambiar `sync.js`. |
 
 ## Publicarla gratis con GitHub Pages
