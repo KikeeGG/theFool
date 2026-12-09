@@ -1,43 +1,25 @@
-# the fool
+# the fool — cómo añadir audios nuevos
 
-Reproductor personal para escuchar en el iPhone, sin conexión y con la pantalla bloqueada, los sonidos que tienes guardados en TikTok, tal cual suenan allí (mismo corte, misma duración, misma edición).
+Lo que ya está hecho no hay que repetirlo: el marcador está instalado en Chrome y `the-fool.bat` está en la carpeta `pc`.
 
-Es una app web instalable (PWA): no necesita App Store, Mac ni cuenta de desarrollador.
+## Cada vez que quieras audios nuevos
 
-## Cómo funciona
+1. **Guarda los sonidos en TikTok** desde el móvil, como siempre (en el sonido, "Añadir a favoritos").
+2. **En el ordenador, abre tiktok.com en Chrome** con tu sesión iniciada. Vale cualquier página.
+3. **Pulsa el marcador "the fool · sincronizar".** Abajo a la derecha te dirá cuántos sonidos nuevos hay, y se descarga `the-fool-lista-fecha.json` en Descargas. Solo trae los que no habías exportado antes.
+4. **Enseguida, doble clic en `the-fool.bat`.** Descarga los audios y las portadas y crea `the-fool-fecha.zip` en Descargas; al terminar te abre la carpeta con el zip marcado. Que sea en los minutos siguientes, porque los enlaces de TikTok caducan.
+5. **Pasa el zip al iPhone**, por AirDrop o guardándolo en iCloud Drive.
+6. **En la app:** menú (tres rayas) → **Importar audios** → elige el zip. Los audios que ya tenías se saltan solos.
 
-1. **En el ordenador**, en tiktok.com con tu sesión iniciada, pulsas el marcador **the fool · sincronizar**. Lee tus sonidos guardados (los mismos que ves en la app de TikTok) y descarga `the-fool-lista-FECHA.json` solo con los nuevos.
-2. **Justo después**, doble clic en `pc/the-fool.bat` (Windows). Descarga cada audio original y su portada, y crea `the-fool-FECHA.zip` en Descargas. Hay que hacerlo enseguida: los enlaces de audio de TikTok caducan.
-3. **En el iPhone**, abres la app → menú (tres rayas) → **Importar audios** → eliges ese zip.
-4. Los audios quedan guardados dentro de la app y se escuchan sin conexión, con controles en la pantalla bloqueada y en los auriculares.
+## Si algo falla
 
-> Por qué hay un paso en Windows: la web de TikTok no deja que una página descargue la mayoría de esos audios (bloqueo CORS del servidor de audio). Un programa normal del ordenador sí puede.
+- **El marcador dice "No hay sonidos nuevos" y no es verdad:** cuando te pregunte si quieres exportarlos todos otra vez, pulsa Aceptar. La app no duplica los que ya tiene.
+- **Muchos audios dan "no se pudo descargar":** los enlaces han caducado. Repite desde el paso 3 (si te dice que no hay nuevos, acepta exportarlos todos otra vez) y lanza el `.bat` enseguida. Lo ya descargado no se repite.
+- **Cancelaste el `.bat` a medias:** vuelve a lanzarlo y seguirá donde lo dejó.
+- **Solo quieres una parte:** `the-fool-200.bat` procesa los 200 primeros de la lista.
+- **TikTok te pide captcha o iniciar sesión:** hazlo, recarga la página y vuelve a pulsar el marcador.
+- **Te falta el marcador o los `.bat`** (por ejemplo, en otro ordenador): está todo en este repositorio. El marcador se instala desde `boton.html`, y los `.bat` están en la carpeta `pc` (en GitHub: Code → Download ZIP).
 
-## Contenido del repositorio
+## Limpieza (cuando quieras)
 
-| Archivo | Qué es |
-|---|---|
-| `index.html` | La app completa (reproductor, lista, menú, importación). |
-| `logo.jpg`, `fondo.jpg` | Logo y fondo de la app. |
-| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Lo necesario para instalarla en la pantalla de inicio. |
-| `sw.js` | Guarda la app en caché para que abra sin conexión. |
-| `boton.html` | Página para instalar el marcador **the fool · sincronizar** en Chrome. |
-| `herramientas/sync.js` | Código legible del marcador. |
-| `pc/the-fool.bat`, `pc/descargar.ps1` | Descargador para Windows: de la lista al zip. Si se cancela, retoma donde lo dejó. |
-| `pc/the-fool-200.bat` | Igual, pero solo con los 200 primeros sonidos de la lista. |
-| `herramientas/generar_boton.py` | Regenera `boton.html` después de cambiar `sync.js`. |
-
-## Publicarla gratis con GitHub Pages
-
-Settings → Pages → *Deploy from a branch* → rama `main`, carpeta `/ (root)`. Queda en `https://kikeegg.github.io/theFool/`.
-
-En el iPhone: abre esa dirección en **Safari** → Compartir → **Añadir a pantalla de inicio**. El marcador se instala desde `https://kikeegg.github.io/theFool/boton.html` en el ordenador.
-
-## Cambiar la app
-
-- Tras modificar archivos de la app, sube el número de versión en la primera línea de `sw.js` (`fool-v2` → `fool-v3`) para que el iPhone descargue la versión nueva.
-- Los audios importados viven en el almacenamiento del navegador del iPhone, no en este repositorio. Actualizar la app no los borra.
-
-## Uso personal
-
-Los audios de TikTok tienen derechos de autor y TikTok solo los licencia para su propia plataforma. Esto es para uso propio: no subas audios a este repositorio ni distribuyas la app con contenido.
+Puedes borrar sin miedo los `the-fool-lista-*.json`, los `the-fool-*.zip` ya importados y la carpeta `the-fool-en-curso` de Descargas. Los audios viven dentro de la app del iPhone, no en el ordenador.
