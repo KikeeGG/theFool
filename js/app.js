@@ -16,6 +16,7 @@
         play: '<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
         pause: '<svg class="i" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
     };
+    const X_ICON = '<svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>';
     const au = $('#au');
     let db = null,
         tracks = [],
@@ -28,7 +29,6 @@
         repeat: 'all',
         order: [],
         q: '',
-        edit: false
     };
     try {
         Object.assign(st, JSON.parse(localStorage.getItem('fool.st') || '{}'))
@@ -119,7 +119,6 @@
     function render() {
         $('#count').textContent = tracks.length ? String(tracks.length) : '';
         const W = $('#lwrap');
-        W.classList.toggle('editing', st.edit);
         const L = $('#list');
         L.classList.toggle('paused', au.paused);
         if (!tracks.length) {
@@ -128,7 +127,7 @@
         }
         const q = st.q.trim().toLowerCase(),
             rows = tracks.filter(t => !q || (t.title + ' ' + t.author).toLowerCase().includes(q));
-        L.innerHTML = rows.length ? rows.map(t => `<div class="row${t.id===st.cur?' cur':''}" role="button" tabindex="0" data-id="${esc(t.id)}"><img src="${cover(t)}" alt="" loading="lazy"><div><div class="t">${esc(t.title)}</div><div class="a">${esc(t.author||'Audio original')}</div></div><div class="d"><span class="eq"><i></i><i></i><i></i></span><span>${fmt(t.duration)}</span><button class="del" data-del="${esc(t.id)}">Quitar</button></div></div>`).join('') : `<div class="empty">Nada coincide con “${esc(st.q)}”.</div>`;
+        L.innerHTML = rows.length ? rows.map(t => `<div class="row${t.id===st.cur?' cur':''}" role="button" tabindex="0" data-id="${esc(t.id)}"><img src="${cover(t)}" alt="" loading="lazy"><div><div class="t">${esc(t.title)}</div><div class="a">${esc(t.author||'Audio original')}</div></div><div class="d"><span class="eq"><i></i><i></i><i></i></span><span>${fmt(t.duration)}</span><button class="del" data-del="${esc(t.id)}" aria-label="Eliminar">${X_ICON}</button></div></div>`).join('') : `<div class="empty">Nada coincide con “${esc(st.q)}”.</div>`;
     }
     
     function ui() {
@@ -541,19 +540,6 @@
         closeMenu();
         if (f.length) importFiles(f)
     };
-    const setEdit = v => {
-        st.edit = v;
-        $('#editBtn').querySelector('b').textContent = v ? 'Terminar de editar' : 'Editar lista';
-        render()
-    };
-    $('#editBtn').onclick = () => {
-        setEdit(!st.edit);
-        closeMenu();
-        if (st.edit) $('#lwrap').scrollIntoView({
-            behavior: 'smooth'
-        })
-    };
-    $('#doneBtn').onclick = () => setEdit(false);
     $('#helpBtn').onclick = e => {
         const h = $('#help');
         h.hidden = !h.hidden;
@@ -563,7 +549,13 @@
     $('#findBtn').onclick = () => {
         const s = $('#search');
         s.classList.toggle('show');
-        if (s.classList.contains('show')) $('#q').focus();
+        if (s.classList.contains('show')) {
+            $('#q').focus();
+            s.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            })
+        }
         else {
             $('#q').value = '';
             st.q = '';
@@ -580,17 +572,18 @@
             e.stopPropagation();
             if (d.classList.contains('sure')) remove(d.dataset.del);
             else {
+                /* Primer toque: pide confirmación; segundo toque: elimina */
                 d.classList.add('sure');
-                d.textContent = '¿Seguro?';
+                d.textContent = 'Quitar';
                 setTimeout(() => {
                     d.classList.remove('sure');
-                    d.textContent = 'Quitar'
+                    d.innerHTML = X_ICON
                 }, 3000)
             }
             return
         }
         const r = e.target.closest('.row');
-        if (!r || st.edit) return;
+        if (!r) return;
         if (r.dataset.id === st.cur) {
             toggle();
             return

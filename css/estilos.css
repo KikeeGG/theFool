@@ -10,7 +10,7 @@
    IDEA: la portada de un disco negro con filigrana plateada; el reproductor es la etiqueta del vinilo
    PICTURE: la calavera en el centro, el reproductor bajo ella, la lista debajo
    COLOUR and TYPE: negro, blanco y grises plata; UnifrakturMaguntia solo para el nombre, letra del sistema para lo demás
-   LAYOUT: columna centrada; menú de tres rayas arriba con importar y editar */
+   LAYOUT: columna centrada; menú de tres rayas arriba con importar; lupa a la izquierda */
 :root {
     color-scheme: dark;
     --ink: #f2f2f2;
@@ -152,7 +152,7 @@ svg.i {
 
 .bar {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     height: 48px;
     align-items: center
 }
@@ -369,6 +369,7 @@ svg.i {
 .lhead {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     margin: 28px 2px 8px
 }
@@ -377,28 +378,13 @@ svg.i {
     margin: 0;
     font-size: 15px;
     font-weight: 700;
-    flex: 1
+    text-align: center
 }
 
 .lhead span {
     color: var(--dim);
     font-weight: 400;
     margin-left: 6px
-}
-
-.done {
-    display: none;
-    height: 34px;
-    padding: 0 14px;
-    border-radius: 999px;
-    background: #fff;
-    color: #000;
-    font-size: 13px;
-    font-weight: 700
-}
-
-.editing .done {
-    display: block
 }
 
 .search {
@@ -495,21 +481,29 @@ svg.i {
 }
 
 .del {
-    display: none;
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
     height: 32px;
-    padding: 0 12px;
     border-radius: 999px;
-    border: 1px solid #555;
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: var(--dim);
     font-size: 12px;
     font-weight: 700
 }
 
-.editing .del {
-    display: inline-flex;
-    align-items: center
+.del svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor
+}
+
+.del:active {
+    background: rgba(255, 255, 255, .1)
 }
 
 .del.sure {
+    padding: 0 12px;
     background: #fff;
     color: #000;
     border-color: #fff
@@ -560,6 +554,30 @@ svg.i {
 
 .empty b {
     color: #fff
+}
+
+/* --------------------------------------------------------------------------
+   Pie
+   -------------------------------------------------------------------------- */
+
+.pie {
+    margin: 32px 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--dim)
+}
+
+.pie b {
+    color: #fff
+}
+
+.bar .burger svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round
 }
 
 /* --------------------------------------------------------------------------
