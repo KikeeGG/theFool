@@ -23,7 +23,8 @@ Es una app web instalable (PWA): no necesita App Store, Mac ni cuenta de desarro
 | `sw.js` | Guarda la app en caché para que abra sin conexión. |
 | `boton.html` | Página para instalar el marcador **the fool · sincronizar** en Chrome. |
 | `herramientas/sync.js` | Código legible del marcador. |
-| `pc/the-fool.bat`, `pc/descargar.ps1` | Descargador para Windows: de la lista al zip. |
+| `pc/the-fool.bat`, `pc/descargar.ps1` | Descargador para Windows: de la lista al zip. Si se cancela, retoma donde lo dejó. |
+| `pc/the-fool-200.bat` | Igual, pero solo con los 200 primeros sonidos de la lista. |
 | `herramientas/generar_boton.py` | Regenera `boton.html` después de cambiar `sync.js`. |
 
 ## Publicarla gratis con GitHub Pages
