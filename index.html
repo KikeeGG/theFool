@@ -156,7 +156,7 @@ background:rgba(12,12,12,.9);border:1px solid var(--line);-webkit-backdrop-filte
   <button class="mi" id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V4zM5 18h14v2H5z"/></svg><span><b>Importar audios</b><small>El archivo the-fool-….zip, o audios sueltos</small></span></button>
   <button class="mi" id="editBtn"><svg class="i" viewBox="0 0 24 24"><path d="M3 17.2V21h3.8l11-11-3.8-3.8-11 11zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.8 20.7 7z"/></svg><span><b>Editar lista</b><small>Quitar audios de la app</small></span></button>
   <button class="mi" id="helpBtn" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.2A4 4 0 0 0 12 6z"/></svg><span><b>Cómo traer los audios de TikTok</b><small>Pasos para descargarlos e importarlos</small></span></button>
-  <div class="help" id="help" hidden><ol><li>En el ordenador, entra en tiktok.com → tu perfil → Favoritos → Sonidos y pulsa el marcador <b>the fool · sincronizar</b>.</li><li>Se descarga un archivo the-fool-fecha.zip solo con los sonidos nuevos. Pásalo al iPhone (iCloud Drive o AirDrop).</li><li>Aquí: menú → Importar audios → elige ese zip.</li></ol></div>
+  <div class="help" id="help" hidden><ol><li>En el ordenador, en tiktok.com con tu sesión iniciada, pulsa el marcador <b>the fool · sincronizar</b>. Se descarga la lista de tus sonidos nuevos.</li><li>Justo después, doble clic en <b>the-fool.bat</b>: descarga los audios y crea the-fool-fecha.zip en Descargas.</li><li>Pasa el zip al iPhone (iCloud Drive o AirDrop) y aquí: menú → Importar audios → elige ese zip.</li></ol></div>
   <input type="file" id="file" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.json,application/json,.zip,application/zip" hidden>
 </nav>
 
@@ -253,16 +253,21 @@ async function toData(url){try{const c=new AbortController();setTimeout(()=>c.ab
   return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)})}catch(e){return''}}
 const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',json:'application/json'};
 async function unzip(file){
-  const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer),dec=new TextDecoder(),out=[];let p=0;
-  while(p+30<=buf.length&&dv.getUint32(p,true)===0x04034b50){
-    const fl=dv.getUint16(p+6,true),meth=dv.getUint16(p+8,true),size=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);
-    const name=dec.decode(buf.subarray(p+30,p+30+nl)),s=p+30+nl+el;
-    if(fl&8)throw new Error('zip no compatible');
+  const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer),dec=new TextDecoder(),out=[];
+  let e=buf.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('no es un zip');
+  const n=dv.getUint16(e+10,true);let c=dv.getUint32(e+16,true);
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(c,true)!==0x02014b50)throw new Error('zip dañado');
+    const meth=dv.getUint16(c+10,true),size=dv.getUint32(c+20,true),nl=dv.getUint16(c+28,true),xl=dv.getUint16(c+30,true),cl=dv.getUint16(c+32,true),lo=dv.getUint32(c+42,true);
+    const name=dec.decode(buf.subarray(c+46,c+46+nl)).replace(/\\/g,'/');
+    c+=46+nl+xl+cl;
+    if(name.endsWith('/')||/(^|\/)(__MACOSX|\.)/.test(name))continue;
+    const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
     let data=buf.subarray(s,s+size);
-    if(meth===8){data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
-    else if(meth!==0)throw new Error('zip no compatible');
-    if(!name.endsWith('/')&&!/(^|\/)(__MACOSX|\.)/.test(name)){const ext=(name.split('.').pop()||'').toLowerCase();out.push(new File([data],name,{type:MIME[ext]||''}))}
-    p=s+size;
+    if(meth===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if(meth!==0)throw new Error('compresión no compatible');
+    const ext=(name.split('.').pop()||'').toLowerCase();out.push(new File([data],name,{type:MIME[ext]||''}));
   }
   return out;
 }
