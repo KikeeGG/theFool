@@ -43,13 +43,12 @@ svg.i{width:22px;height:22px;fill:currentColor;display:block}
 <body>
 
 <style>
-.splash{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
+.splash{position:fixed;inset:0;z-index:100;background:#000;transition:opacity .5s ease,visibility .5s}
 .splash.out{opacity:0;visibility:hidden}
-.splash img{width:min(62vw,320px);margin-top:-8vh;mix-blend-mode:screen;opacity:0;animation:bite 1.5s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes bite{0%{opacity:0;transform:scale(.86);filter:blur(6px)}35%{opacity:1;transform:scale(1.02);filter:blur(0)}42%{transform:translateX(-4px) scale(1.02);filter:drop-shadow(4px 0 0 rgba(255,255,255,.5))}46%{transform:translateX(3px) scale(1.01);filter:none}52%,100%{opacity:1;transform:scale(1)}}
+.splash img{position:absolute;left:50%;top:42%;width:62vw;transform:translate(-50%,-50%);mix-blend-mode:screen}
 </style>
 <div class="splash" id="splash" aria-hidden="true"><img src="colmillos.jpg" alt=""></div>
-<script>{const s=document.getElementById('splash'),go=()=>{s.classList.add('out');setTimeout(()=>s.remove(),700)};s.addEventListener('click',go);setTimeout(go,matchMedia('(prefers-reduced-motion: reduce)').matches?500:1700)}</script>
+<script>{const s=document.getElementById('splash'),go=()=>{s.classList.add('out');setTimeout(()=>s.remove(),700)};s.addEventListener('click',go);setTimeout(go,900)}</script>
 
 <style>
 .bar{display:flex;justify-content:flex-end;height:48px;align-items:center}
