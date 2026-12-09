@@ -1,5 +1,47 @@
-const C='fool-v8',F=['./','index.html','colmillos.png','logo.jpg','fondo.jpg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','boton.html'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))});
+/* the fool — service worker: guarda la app en caché para que abra sin conexión.
+   Sube la versión de CACHE cada vez que cambies archivos de la app. */
+
+const CACHE = 'fool-v9';
+
+const ARCHIVOS = [
+    './',
+    'index.html',
+    'boton.html',
+    'manifest.webmanifest',
+    'css/estilos.css',
+    'css/boton.css',
+    'js/app.js',
+    'js/splash.js',
+    'img/logo.jpg',
+    'img/fondo.jpg',
+    'img/colmillos.png',
+    'img/iconos/icon-192.png',
+    'img/iconos/icon-512.png',
+    'img/iconos/apple-touch-icon.png'
+];
+
+self.addEventListener('install', e => {
+    e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)));
+    self.skipWaiting();
+});
+
+self.addEventListener('activate', e => {
+    e.waitUntil(
+        caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))
+    );
+    self.clients.claim();
+});
+
+/* Primero la red; si no hay conexión, lo guardado */
+self.addEventListener('fetch', e => {
+    if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+    e.respondWith(
+        fetch(e.request)
+            .then(r => {
+                const copia = r.clone();
+                caches.open(CACHE).then(c => c.put(e.request, copia));
+                return r;
+            })
+            .catch(() => caches.match(e.request).then(r => r || caches.match('index.html')))
+    );
+});

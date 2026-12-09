@@ -1,360 +1,173 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>the fool</title>
-<meta name="claude:search" content="Reproductor de música personal y sencillo para escuchar sin conexión audios descargados de TikTok. Pantalla principal con una calavera de logo en el centro, el reproductor de lo que suena y la lista de audios; importar y editar quedan escondidos en un menú de tres rayas. Estética gótica en blanco y negro sobre un fondo de filigranas plateadas.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="the fool">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/750x1334.png">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/828x1792.png">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1125x2436.png">
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1170x2532.png">
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1179x2556.png">
-<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1206x2622.png">
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1284x2778.png">
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1290x2796.png">
-<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1320x2868.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<style>
-/* VOICE: sobrio, gótico, nocturno; nada sobra
-   IDEA: la portada de un disco negro con filigrana plateada; el reproductor es la etiqueta del vinilo
-   PICTURE: la calavera en el centro, el reproductor bajo ella, la lista debajo
-   COLOUR and TYPE: negro, blanco y grises plata; UnifrakturMaguntia solo para el nombre, letra del sistema para lo demás
-   LAYOUT: columna centrada; menú de tres rayas arriba con importar y editar */
-:root{color-scheme:dark;--ink:#f2f2f2;--dim:#8a8a8a;--line:rgba(255,255,255,.12);--card:rgba(10,10,10,.72)}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#000;color:var(--ink);font:16px/1.45 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fondo.jpg) left top/cover no-repeat;opacity:.8}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-svg.i{width:22px;height:22px;fill:currentColor;display:block}
-.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 18px calc(env(safe-area-inset-bottom) + 110px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>the fool</title>
+    <meta name="claude:search" content="Reproductor de música personal y sencillo para escuchar sin conexión audios descargados de TikTok. Pantalla principal con una calavera de logo en el centro, el reproductor de lo que suena y la lista de audios; importar y editar quedan escondidos en un menú de tres rayas. Estética gótica en blanco y negro sobre un fondo de filigranas plateadas.">
+
+    <!-- App instalable (pantalla de inicio del iPhone) -->
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="the fool">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+
+    <!-- Pantallas de arranque de iOS, una por tamaño de iPhone -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/750x1334.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/828x1792.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1125x2436.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1170x2532.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1179x2556.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1206x2622.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1284x2778.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1290x2796.png">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/1320x2868.png">
+
+    <!-- Tipografía y estilos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-<style>
-.splash{position:fixed;inset:0;z-index:100;background:#000;transition:opacity .35s ease,visibility .35s}
-.splash.out{opacity:0;visibility:hidden}
-.splash .w{position:absolute;left:50%;top:42%;width:44vw;transform:translate(-50%,-50%)}
-.splash img{display:block;width:100%;animation:bite .55s cubic-bezier(.3,.9,.3,1) .12s both}
-@keyframes bite{0%{transform:none;filter:none}15%{transform:translateX(-6px);filter:drop-shadow(6px 0 0 rgba(255,255,255,.45))}30%{transform:translateX(5px);filter:drop-shadow(-5px 0 0 rgba(255,255,255,.4))}42%{transform:none;filter:none}62%{transform:scale(1.08)}80%{transform:scale(.98)}100%{transform:none}}
-</style>
-<div class="splash" id="splash" aria-hidden="true"><div class="w"><img src="colmillos.png" alt=""></div></div>
-<script>{const s=document.getElementById('splash'),go=()=>{s.classList.add('out');setTimeout(()=>s.remove(),400)};s.addEventListener('click',go);setTimeout(go,matchMedia('(prefers-reduced-motion: reduce)').matches?500:900)}</script>
+    <!-- Splash de inicio -->
+    <div class="splash" id="splash" aria-hidden="true">
+        <div class="w">
+            <img src="img/colmillos.png" alt="">
+        </div>
+    </div>
+    <script src="js/splash.js"></script>
 
-<style>
-.bar{display:flex;justify-content:flex-end;height:48px;align-items:center}
-.burger{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
-.burger:active{background:rgba(255,255,255,.08)}
-.burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;box-shadow:0 7px 0 #fff,0 -7px 0 #fff}
-.brand{text-align:center;margin-top:4px}
-.logo{width:clamp(130px,40vw,180px);aspect-ratio:1;display:block;margin:0 auto;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle,#000 58%,transparent 72%);mask:radial-gradient(circle,#000 58%,transparent 72%)}
-.name{margin:2px 0 0;font:400 44px/1 'UnifrakturMaguntia',Georgia,serif;letter-spacing:.5px;text-shadow:0 0 18px rgba(255,255,255,.25)}
-</style>
-<div class="wrap">
-<div class="bar"><button class="burger" id="menuBtn" aria-label="Menú" aria-expanded="false"><span></span></button></div>
-<header class="brand"><img class="logo" src="logo.jpg" alt="Logo de the fool"><h1 class="name">the fool</h1></header>
+    <div class="wrap">
 
-<style>
-.player{margin-top:22px;padding:18px;border-radius:24px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.8)}
-.np{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
-.np img{width:76px;height:76px;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:#111}
-.spin{animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 22px rgba(255,255,255,.18)}}
-.np .lab{font-size:11px;letter-spacing:.08em;color:var(--dim)}
-.np h2{margin:2px 0 0;font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np p{margin:2px 0 0;color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seek{margin:18px 0 6px;width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.18) var(--p,0%));outline:none}
-.seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.6)}
-.seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}
-.times{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
-.ctr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-.ib{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#fff}
-.ib svg{width:26px;height:26px}
-.ib:active{background:rgba(255,255,255,.08)}
-.tog{color:#555;position:relative}.tog.on{color:#fff}
-.tog .one{position:absolute;right:6px;top:6px;font-size:10px;font-weight:800}
-.pp{width:70px;height:70px;background:#fff;color:#000;box-shadow:0 0 30px rgba(255,255,255,.22)}
-.pp svg{width:34px;height:34px}
-.pp:active{transform:scale(.96);background:#ddd}
-</style>
-<section class="player" id="player" aria-label="Reproductor">
-  <div class="np"><img id="pImg" src="logo.jpg" alt=""><div><div class="lab" id="pLab">NADA SONANDO</div><h2 id="pT">Elige un audio</h2><p id="pA">o pulsa play para empezar</p></div></div>
-  <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición">
-  <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
-  <div class="ctr">
-    <button class="ib tog" id="shuf" aria-label="Aleatorio" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1z"/></svg></button>
-    <button class="ib" id="prev" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-    <button class="ib pp" id="play" aria-label="Reproducir o pausar"></button>
-    <button class="ib" id="next" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></button>
-    <button class="ib tog" id="rep" aria-label="Repetir"><svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg><span class="one" id="repOne"></span></button>
-  </div>
-</section>
+        <!-- Barra superior: botón del menú -->
+        <div class="bar">
+            <button class="burger" id="menuBtn" aria-label="Menú" aria-expanded="false"><span></span></button>
+        </div>
 
-<style>
-.lhead{display:flex;align-items:center;gap:10px;margin:28px 2px 8px}
-.lhead h3{margin:0;font-size:15px;font-weight:700;flex:1}
-.lhead span{color:var(--dim);font-weight:400;margin-left:6px}
-.done{display:none;height:34px;padding:0 14px;border-radius:999px;background:#fff;color:#000;font-size:13px;font-weight:700}
-.editing .done{display:block}
-.search{display:none;margin:0 0 8px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:0 14px;align-items:center;gap:8px;color:var(--dim)}
-.search.show{display:flex}
-.search input{flex:1;height:100%;background:none;border:0;outline:none;color:#fff;font:16px -apple-system,sans-serif}
-.list{border-radius:18px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 12px;min-height:62px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row:active{background:rgba(255,255,255,.05)}
-.row img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#111}
-.row .t{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8d8d8}
-.row .a{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.cur .t{color:#fff}
-.row .d{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.del{display:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid #555;font-size:12px;font-weight:700}
-.editing .del{display:inline-flex;align-items:center}
-.del.sure{background:#fff;color:#000;border-color:#fff}
-.eq{display:none;gap:2px;align-items:flex-end;height:13px}
-.row.cur .eq{display:flex}.eq i{width:3px;background:#fff;height:40%;animation:eq .85s ease-in-out infinite alternate}
-.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
-.paused .eq i{animation-play-state:paused}
-@keyframes eq{to{height:100%}}
-.empty{padding:28px 20px;text-align:center;color:var(--dim);font-size:14px}
-.empty b{color:#fff}
-</style>
-<div id="lwrap">
-  <div class="lhead"><h3>Audios<span id="count"></span></h3><button class="done" id="doneBtn">Listo</button><button class="ib" id="findBtn" aria-label="Buscar" style="width:40px;height:40px"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></button></div>
-  <label class="search" id="search"><input id="q" type="search" placeholder="Buscar audio o autor" autocomplete="off" aria-label="Buscar"></label>
-  <section class="list" id="list" aria-live="polite"></section>
-</div>
-</div>
+        <!-- Logo y nombre -->
+        <header class="brand">
+            <img class="logo" src="img/logo.jpg" alt="Logo de the fool">
+            <h1 class="name">the fool</h1>
+        </header>
 
-<style>
-.mini{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:500px;margin:0 auto;z-index:8;display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 8px 8px 8px;border-radius:16px;
-background:rgba(12,12,12,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.8);transform:translateY(160%);transition:transform .3s ease}
-.mini.show{transform:none}
-.mini img{width:40px;height:40px;border-radius:8px;object-fit:cover}
-.mini .t{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini .a{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini .ib{width:42px;height:42px}
-.mini .pp{width:42px;height:42px}.mini .pp svg{width:22px;height:22px}
-.mbar{position:absolute;left:12px;right:12px;bottom:0;height:2px;background:rgba(255,255,255,.12)}
-.mbar i{display:block;height:100%;width:0;background:#fff}
-</style>
-<div class="mini" id="mini" aria-hidden="true">
-  <img id="mImg" alt=""><button id="mUp" style="text-align:left" aria-label="Ir al reproductor"><div class="t" id="mT"></div><div class="a" id="mA"></div></button>
-  <button class="ib pp" id="mPlay" aria-label="Reproducir o pausar"></button>
-  <button class="ib" id="mNext" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></button>
-  <div class="mbar"><i id="mBar"></i></div>
-</div>
+        <!-- Reproductor -->
+        <section class="player" id="player" aria-label="Reproductor">
+            <div class="np">
+                <img id="pImg" src="img/logo.jpg" alt="">
+                <div>
+                    <div class="lab" id="pLab">NADA SONANDO</div>
+                    <h2 id="pT">Elige un audio</h2>
+                    <p id="pA">o pulsa play para empezar</p>
+                </div>
+            </div>
 
-<style>
-.veil{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
-.veil.show{opacity:1;pointer-events:auto}
-.menu{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:520px;margin:0 auto;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);border-radius:24px 24px 0 0;background:#0b0b0b;border:1px solid var(--line);border-bottom:0;transform:translateY(100%);transition:transform .3s cubic-bezier(.3,1,.4,1)}
-.menu.show{transform:none}
-.grab{width:40px;height:4px;border-radius:4px;background:#333;margin:0 auto 14px}
-.mi{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 4px;border-top:1px solid var(--line);text-align:left}
-.mi:first-of-type{border-top:0}
-.mi svg{width:24px;height:24px;flex:none}
-.mi b{display:block;font-size:16px}.mi small{display:block;color:var(--dim);font-size:13px}
-.help{color:var(--dim);font-size:13px;line-height:1.6;margin:6px 4px 0;padding:12px 14px;border-radius:12px;background:#111}
-.help ol{margin:6px 0 0;padding-left:18px}
-</style>
-<div class="veil" id="veil"></div>
-<nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
-  <div class="grab"></div>
-  <button class="mi" id="impBtn"><svg class="i" viewBox="0 0 24 24"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V4zM5 18h14v2H5z"/></svg><span><b>Importar audios</b><small>El archivo the-fool-….zip, o audios sueltos</small></span></button>
-  <button class="mi" id="editBtn"><svg class="i" viewBox="0 0 24 24"><path d="M3 17.2V21h3.8l11-11-3.8-3.8-11 11zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.8 20.7 7z"/></svg><span><b>Editar lista</b><small>Quitar audios de la app</small></span></button>
-  <button class="mi" id="helpBtn" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.2A4 4 0 0 0 12 6z"/></svg><span><b>Cómo traer los audios de TikTok</b><small>Pasos para descargarlos e importarlos</small></span></button>
-  <div class="help" id="help" hidden><ol><li>En el ordenador, en tiktok.com con tu sesión iniciada, pulsa el marcador <b>the fool · sincronizar</b>. Se descarga la lista de tus sonidos nuevos.</li><li>Justo después, doble clic en <b>the-fool.bat</b>: descarga los audios y crea the-fool-fecha.zip en Descargas.</li><li>Pasa el zip al iPhone (iCloud Drive o AirDrop) y aquí: menú → Importar audios → elige ese zip.</li></ol></div>
-  <input type="file" id="file" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.json,application/json,.zip,application/zip" hidden>
-</nav>
+            <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición">
 
-<style>
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-20px);opacity:0;z-index:30;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;color:#000;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-</style>
-<div class="toast" id="toast" role="status"></div>
-<audio id="au" preload="auto" playsinline></audio>
+            <div class="times">
+                <span id="tCur">0:00</span>
+                <span id="tDur">0:00</span>
+            </div>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=t=>{t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-const I={play:'<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg class="i" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'};
-const au=$('#au');
-let db=null,tracks=[],arts=new Map(),curUrl=null,seeking=false;
-const st={cur:null,shuffle:false,repeat:'all',order:[],q:'',edit:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('fool.st')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('fool.st',JSON.stringify({shuffle:st.shuffle,repeat:st.repeat,cur:st.cur}))}catch(e){}};
-let tt;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms)}
+            <div class="ctr">
+                <button class="ib tog" id="shuf" aria-label="Aleatorio" aria-pressed="false">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2-3.2-3.1z"/></svg>
+                </button>
+                <button class="ib" id="prev" aria-label="Anterior">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button class="ib pp" id="play" aria-label="Reproducir o pausar"></button>
+                <button class="ib" id="next" aria-label="Siguiente">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg>
+                </button>
+                <button class="ib tog" id="rep" aria-label="Repetir">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                    <span class="one" id="repOne"></span>
+                </button>
+            </div>
+        </section>
 
-function openDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open('ecos',1);r.onupgradeneeded=()=>r.result.createObjectStore('tracks',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
-function tx(mode,fn){return new Promise((res,rej)=>{const t=db.transaction('tracks',mode);const req=fn(t.objectStore('tracks'));t.oncomplete=()=>res(req&&req.result);t.onerror=()=>rej(t.error)})}
+        <!-- Lista de audios -->
+        <div id="lwrap">
+            <div class="lhead">
+                <h3>Audios<span id="count"></span></h3>
+                <button class="done" id="doneBtn">Listo</button>
+                <button class="ib" id="findBtn" aria-label="Buscar" style="width:40px;height:40px">
+                    <svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+                </button>
+            </div>
 
-/* carátula generada en blanco y negro, con el barrido del logo */
-function art(t){if(arts.has(t.id))return arts.get(t.id);let h=0;for(const c of t.id)h=(h*31+c.charCodeAt(0))>>>0;
-const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d');
-x.fillStyle='#000';x.fillRect(0,0,400,400);
-const g=x.createRadialGradient(200,200,10,200,200,260);g.addColorStop(0,'#2a2a2a');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,400,400);
-const L=([...(t.title||'').trim()][0]||'f').toLowerCase();
-x.font='300px UnifrakturMaguntia, Georgia, serif';x.textAlign='center';x.textBaseline='middle';
-for(let i=6;i>0;i--){x.fillStyle=`rgba(255,255,255,${.05*i/6+.02})`;x.fillText(L,200+i*9+(h%7),212)}
-x.fillStyle='#fff';x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=18;x.fillText(L,200,212);x.shadowBlur=0;
-for(let i=0;i<900;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.12})`;x.fillRect(Math.random()*400,Math.random()*400,1,1)}
-const u=c.toDataURL('image/jpeg',.82);arts.set(t.id,u);return u}
-const cover=t=>t.coverData||art(t);
+            <label class="search" id="search">
+                <input id="q" type="search" placeholder="Buscar audio o autor" autocomplete="off" aria-label="Buscar">
+            </label>
 
-const byId=id=>tracks.find(t=>t.id===id);
-function render(){
-  $('#count').textContent=tracks.length?String(tracks.length):'';
-  const W=$('#lwrap');W.classList.toggle('editing',st.edit);
-  const L=$('#list');L.classList.toggle('paused',au.paused);
-  if(!tracks.length){L.innerHTML=`<div class="empty">Aún no hay audios.<br>Abre el menú de arriba (las tres rayas) y pulsa <b>Importar audios</b>.</div>`;return}
-  const q=st.q.trim().toLowerCase(),rows=tracks.filter(t=>!q||(t.title+' '+t.author).toLowerCase().includes(q));
-  L.innerHTML=rows.length?rows.map(t=>`<div class="row${t.id===st.cur?' cur':''}" role="button" tabindex="0" data-id="${esc(t.id)}"><img src="${cover(t)}" alt="" loading="lazy"><div><div class="t">${esc(t.title)}</div><div class="a">${esc(t.author||'Audio original')}</div></div><div class="d"><span class="eq"><i></i><i></i><i></i></span><span>${fmt(t.duration)}</span><button class="del" data-del="${esc(t.id)}">Quitar</button></div></div>`).join(''):`<div class="empty">Nada coincide con “${esc(st.q)}”.</div>`;
-}
-function ui(){
-  const t=byId(st.cur);
-  const p=au.paused?I.play:I.pause;$('#play').innerHTML=p;$('#mPlay').innerHTML=p;
-  $('#list').classList.toggle('paused',au.paused);
-  $('#shuf').classList.toggle('on',st.shuffle);$('#shuf').setAttribute('aria-pressed',st.shuffle);
-  $('#rep').classList.toggle('on',st.repeat!=='off');$('#repOne').textContent=st.repeat==='one'?'1':'';
-  $('#pImg').classList.toggle('spin',!!t&&!au.paused);
-  if(t){const c=cover(t);$('#pImg').src=c;$('#mImg').src=c;$('#pLab').textContent=au.paused?'EN PAUSA':'SONANDO';
-    $('#pT').textContent=$('#mT').textContent=t.title;$('#pA').textContent=$('#mA').textContent=t.author||'Audio original'}
-  else{$('#pImg').src='logo.jpg';$('#pLab').textContent='NADA SONANDO';$('#pT').textContent=tracks.length?'Elige un audio':'Sin audios';$('#pA').textContent=tracks.length?'o pulsa play para empezar':'Impórtalos desde el menú';$('#tCur').textContent=$('#tDur').textContent='0:00'}
-  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('cur',r.dataset.id===st.cur));
-  showMini();
-}
+            <section class="list" id="list" aria-live="polite"></section>
+        </div>
 
-function buildOrder(first){const ids=tracks.map(t=>t.id);
-  if(st.shuffle){for(let i=ids.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}if(first){ids.splice(ids.indexOf(first),1);ids.unshift(first)}}
-  st.order=ids}
-async function play(id){const t=byId(id);if(!t)return;
-  if(st.cur!==id||!au.src){if(curUrl)URL.revokeObjectURL(curUrl);curUrl=URL.createObjectURL(t.blob);au.src=curUrl;st.cur=id;save()}
-  try{await au.play()}catch(e){toast('Toca play para empezar')}
-  setMeta(t);ui()}
-function step(d,auto){if(!tracks.length)return;if(!st.order.length||!st.order.includes(st.cur))buildOrder(st.cur);
-  let i=st.order.indexOf(st.cur)+d;
-  if(i>=st.order.length){if(auto&&st.repeat==='off'){au.pause();au.currentTime=0;ui();return}if(st.shuffle)buildOrder();i=0}
-  if(i<0)i=st.order.length-1;play(st.order[i])}
-function prev(){if(au.currentTime>3){au.currentTime=0;return}step(-1)}
-function toggle(){if(!st.cur){if(tracks.length){buildOrder(st.shuffle?tracks[Math.random()*tracks.length|0].id:tracks[0].id);play(st.order[0])}else openMenu();return}au.paused?play(st.cur):au.pause()}
-au.addEventListener('ended',()=>{if(st.repeat==='one'){au.currentTime=0;au.play().catch(()=>{});return}step(1,true)});
-['play','pause'].forEach(e=>au.addEventListener(e,()=>{ui();if('mediaSession' in navigator)navigator.mediaSession.playbackState=au.paused?'paused':'playing'}));
-au.addEventListener('timeupdate',()=>{const d=au.duration||byId(st.cur)?.duration||0,p=d?au.currentTime/d:0;
-  $('#mBar').style.width=p*100+'%';if(!seeking){$('#seek').value=p*1000;$('#seek').style.setProperty('--p',p*100+'%')}
-  $('#tCur').textContent=fmt(au.currentTime);$('#tDur').textContent=fmt(d);
-  try{if(d&&isFinite(d))navigator.mediaSession?.setPositionState?.({duration:d,position:Math.min(au.currentTime,d),playbackRate:1})}catch(e){}});
-function setMeta(t){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.author||'Audio original',album:'the fool',artwork:[{src:cover(t),sizes:'400x400',type:'image/jpeg'}]})}catch(e){}}
-if('mediaSession' in navigator){const ms=navigator.mediaSession,h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
-  h('play',()=>play(st.cur));h('pause',()=>au.pause());h('previoustrack',prev);h('nexttrack',()=>step(1));h('seekto',e=>{au.currentTime=e.seekTime})}
+    </div>
 
-/* mini reproductor: solo cuando el grande no se ve */
-let playerVisible=true;
-function showMini(){const on=!!byId(st.cur)&&!playerVisible;$('#mini').classList.toggle('show',on);$('#mini').setAttribute('aria-hidden',!on)}
-const io=new IntersectionObserver(es=>{playerVisible=es[0].isIntersecting;showMini()},{threshold:.15});io.observe($('#player'));
-$('#mUp').onclick=()=>$('#player').scrollIntoView({behavior:'smooth',block:'center'});
+    <!-- Mini reproductor (aparece al bajar por la lista) -->
+    <div class="mini" id="mini" aria-hidden="true">
+        <img id="mImg" alt="">
+        <button id="mUp" style="text-align:left" aria-label="Ir al reproductor">
+            <div class="t" id="mT"></div>
+            <div class="a" id="mA"></div>
+        </button>
+        <button class="ib pp" id="mPlay" aria-label="Reproducir o pausar"></button>
+        <button class="ib" id="mNext" aria-label="Siguiente">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg>
+        </button>
+        <div class="mbar"><i id="mBar"></i></div>
+    </div>
 
-function probe(blob){return new Promise(r=>{const a=new Audio(),u=URL.createObjectURL(blob);let ok=false;const done=v=>{if(ok)return;ok=true;URL.revokeObjectURL(u);r(v)};a.preload='metadata';a.onloadedmetadata=()=>done(isFinite(a.duration)?a.duration:0);a.onerror=()=>done(0);setTimeout(()=>done(0),5000);a.src=u})}
-async function toData(url){try{const c=new AbortController();setTimeout(()=>c.abort(),5000);const b=await(await fetch(url,{signal:c.signal})).blob();if(!/^image\//.test(b.type))return'';
-  return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)})}catch(e){return''}}
-const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',json:'application/json'};
-async function unzip(file){
-  const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer),dec=new TextDecoder(),out=[];
-  let e=buf.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
-  if(e<0)throw new Error('no es un zip');
-  const n=dv.getUint16(e+10,true);let c=dv.getUint32(e+16,true);
-  for(let k=0;k<n;k++){
-    if(dv.getUint32(c,true)!==0x02014b50)throw new Error('zip dañado');
-    const meth=dv.getUint16(c+10,true),size=dv.getUint32(c+20,true),nl=dv.getUint16(c+28,true),xl=dv.getUint16(c+30,true),cl=dv.getUint16(c+32,true),lo=dv.getUint32(c+42,true);
-    const name=dec.decode(buf.subarray(c+46,c+46+nl)).replace(/\\/g,'/');
-    c+=46+nl+xl+cl;
-    if(name.endsWith('/')||/(^|\/)(__MACOSX|\.)/.test(name))continue;
-    const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);
-    let data=buf.subarray(s,s+size);
-    if(meth===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
-    else if(meth!==0)throw new Error('compresión no compatible');
-    const ext=(name.split('.').pop()||'').toLowerCase();out.push(new File([data],name,{type:MIME[ext]||''}));
-  }
-  return out;
-}
-const dataURL=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=()=>r('');x.readAsDataURL(f)});
-async function importFiles(input){
-  const files=[];
-  for(const f of input){if(/\.zip$/i.test(f.name)||f.type==='application/zip'){toast('Abriendo '+f.name+'…',60000);try{files.push(...await unzip(f))}catch(e){toast('No pude abrir '+f.name+': usa el zip que genera el botón',4500);return}}else files.push(f)}
-  const imgs=new Map(files.filter(f=>/^image\//.test(f.type)).map(f=>[f.name,f]));
-  const metas=new Map();let added=0,dup=0;
-  for(const f of files)if(/\.json$/i.test(f.name)){try{const arr=JSON.parse(await f.text());for(const m of(Array.isArray(arr)?arr:[])){if(m.archivo)metas.set(m.archivo,m);if(m.id)metas.set(String(m.id),m)}}catch(e){toast('No pude leer '+f.name)}}
-  const audios=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg)$/i.test(f.name));
-  if(!audios.length){toast(metas.size?'Elige también los archivos de audio':'No hay audios en lo que elegiste');return}
-  try{await navigator.storage?.persist?.()}catch(e){}
-  for(const f of audios){
-    const base=f.name.replace(/\.[^.]+$/,''),parts=base.split(' - '),idm=base.match(/(\d{15,})$/);if(idm&&parts.length>1)parts.pop();
-    const m=metas.get(f.name)||(idm&&metas.get(idm[1]))||{};const id=String(m.id||(idm&&idm[1])||base);
-    if(tracks.some(t=>t.id===id)){dup++;continue}
-    const blob=new Blob([await f.arrayBuffer()],{type:f.type||(/\.m4a$/i.test(f.name)?'audio/mp4':'audio/mpeg')});
-    const t={id,title:m.titulo||(parts.length>1?parts.slice(1).join(' - '):base),author:m.autor||(parts.length>1?parts[0]:''),duration:+m.duracion||0,coverData:'',blob,added:Date.now()+added};
-    if(!t.duration)t.duration=await probe(blob);
-    if(m.portada_archivo&&imgs.has(m.portada_archivo))t.coverData=await dataURL(imgs.get(m.portada_archivo));
-    else if(m.portada)t.coverData=await toData(m.portada);
-    tracks.push(t);if(db)try{await tx('readwrite',s=>s.put(t))}catch(e){db=null;toast('No se pudo guardar: durarán hasta cerrar la app',4000)}
-    added++;toast(`Importando ${added} de ${audios.length}…`,60000);
-  }
-  st.order=[];render();ui();toast(`${added} audio${added!==1?'s':''} añadido${added!==1?'s':''}`+(dup?` · ${dup} ya estaba${dup>1?'n':''}`:''));
-}
-async function remove(id){tracks=tracks.filter(t=>t.id!==id);arts.delete(id);if(db)try{await tx('readwrite',s=>s.delete(id))}catch(e){}
-  if(st.cur===id){au.pause();au.removeAttribute('src');st.cur=null;save()}st.order=[];render();ui()}
+    <!-- Menú inferior (tres rayas) -->
+    <div class="veil" id="veil"></div>
+    <nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
+        <div class="grab"></div>
 
-/* menú */
-const menu=$('#menu'),veil=$('#veil');
-function openMenu(){menu.classList.add('show');veil.classList.add('show');menu.setAttribute('aria-hidden','false');$('#menuBtn').setAttribute('aria-expanded','true')}
-function closeMenu(){menu.classList.remove('show');veil.classList.remove('show');menu.setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false')}
-$('#menuBtn').onclick=openMenu;veil.onclick=closeMenu;
-let my=null;menu.addEventListener('touchstart',e=>{my=e.touches[0].clientY},{passive:true});
-menu.addEventListener('touchend',e=>{if(my!==null&&e.changedTouches[0].clientY-my>80)closeMenu();my=null});
-$('#impBtn').onclick=()=>{$('#file').click()};
-$('#file').onchange=e=>{const f=[...e.target.files];e.target.value='';closeMenu();if(f.length)importFiles(f)};
-const setEdit=v=>{st.edit=v;$('#editBtn').querySelector('b').textContent=v?'Terminar de editar':'Editar lista';render()};
-$('#editBtn').onclick=()=>{setEdit(!st.edit);closeMenu();if(st.edit)$('#lwrap').scrollIntoView({behavior:'smooth'})};
-$('#doneBtn').onclick=()=>setEdit(false);
-$('#helpBtn').onclick=e=>{const h=$('#help');h.hidden=!h.hidden;e.currentTarget.setAttribute('aria-expanded',!h.hidden)};
+        <button class="mi" id="impBtn">
+            <svg class="i" viewBox="0 0 24 24"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V4zM5 18h14v2H5z"/></svg>
+            <span>
+                <b>Importar audios</b>
+                <small>El archivo the-fool-….zip, o audios sueltos</small>
+            </span>
+        </button>
 
-$('#findBtn').onclick=()=>{const s=$('#search');s.classList.toggle('show');if(s.classList.contains('show'))$('#q').focus();else{$('#q').value='';st.q='';render()}};
-$('#q').oninput=e=>{st.q=e.target.value;render()};
-$('#list').addEventListener('click',e=>{const d=e.target.closest('[data-del]');
-  if(d){e.stopPropagation();if(d.classList.contains('sure'))remove(d.dataset.del);else{d.classList.add('sure');d.textContent='¿Seguro?';setTimeout(()=>{d.classList.remove('sure');d.textContent='Quitar'},3000)}return}
-  const r=e.target.closest('.row');if(!r||st.edit)return;if(r.dataset.id===st.cur){toggle();return}buildOrder(r.dataset.id);play(r.dataset.id)});
-$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))e.target.click()});
-$('#shuf').onclick=()=>{st.shuffle=!st.shuffle;buildOrder(st.cur);save();ui();toast(st.shuffle?'Aleatorio activado':'Aleatorio desactivado',1400)};
-$('#rep').onclick=()=>{st.repeat={all:'one',one:'off',off:'all'}[st.repeat];save();ui();toast({all:'Repetir lista',one:'Repetir este audio',off:'Sin repetir'}[st.repeat],1400)};
-$('#play').onclick=$('#mPlay').onclick=toggle;
-$('#next').onclick=$('#mNext').onclick=()=>step(1);$('#prev').onclick=prev;
-const sk=$('#seek');
-sk.addEventListener('input',()=>{seeking=true;const d=au.duration||0;sk.style.setProperty('--p',sk.value/10+'%');$('#tCur').textContent=fmt(sk.value/1000*d)});
-sk.addEventListener('change',()=>{const d=au.duration||0;if(d)au.currentTime=sk.value/1000*d;seeking=false});
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='Escape')closeMenu()});
+        <button class="mi" id="editBtn">
+            <svg class="i" viewBox="0 0 24 24"><path d="M3 17.2V21h3.8l11-11-3.8-3.8-11 11zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8L19 8.8 20.7 7z"/></svg>
+            <span>
+                <b>Editar lista</b>
+                <small>Quitar audios de la app</small>
+            </span>
+        </button>
 
-(async()=>{
-  try{db=await openDB();tracks=((await tx('readonly',s=>s.getAll()))||[]).sort((a,b)=>a.added-b.added)}
-  catch(e){db=null;toast('Este navegador no deja guardar: los audios durarán hasta cerrar la app',4500)}
-  if(st.cur&&byId(st.cur)){const t=byId(st.cur);curUrl=URL.createObjectURL(t.blob);au.src=curUrl;setMeta(t)}else st.cur=null;
-  render();ui();
-  if(document.fonts)document.fonts.ready.then(()=>{arts.clear();render();ui()});
-  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-})();
-}
-</script>
+        <button class="mi" id="helpBtn" aria-expanded="false">
+            <svg class="i" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.2A4 4 0 0 0 12 6z"/></svg>
+            <span>
+                <b>Cómo traer los audios de TikTok</b>
+                <small>Pasos para descargarlos e importarlos</small>
+            </span>
+        </button>
+
+        <div class="help" id="help" hidden>
+            <ol>
+                <li>En el ordenador, en tiktok.com con tu sesión iniciada, pulsa el marcador <b>the fool · sincronizar</b>. Se descarga la lista de tus sonidos nuevos.</li>
+                <li>Justo después, doble clic en <b>the-fool.bat</b>: descarga los audios y crea the-fool-fecha.zip en Descargas.</li>
+                <li>Pasa el zip al iPhone (iCloud Drive o AirDrop) y aquí: menú → Importar audios → elige ese zip.</li>
+            </ol>
+        </div>
+
+        <input type="file" id="file" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.json,application/json,.zip,application/zip" hidden>
+    </nav>
+
+    <!-- Avisos y audio -->
+    <div class="toast" id="toast" role="status"></div>
+    <audio id="au" preload="auto" playsinline></audio>
+
+    <script src="js/app.js"></script>
 </body>
 </html>
