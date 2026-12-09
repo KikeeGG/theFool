@@ -441,10 +441,8 @@
             if (idm && parts.length > 1) parts.pop();
             const m = metas.get(f.name) || (idm && metas.get(idm[1])) || {};
             const id = String(m.id || (idm && idm[1]) || base);
-            if (tracks.some(t => t.id === id)) {
-                dup++;
-                continue
-            }
+            /* Si ya estaba, se sustituye por la versión nueva (mismo sitio en la lista) */
+            const previo = tracks.find(t => t.id === id);
             const blob = new Blob([await f.arrayBuffer()], {
                 type: f.type || (/\.m4a$/i.test(f.name) ? 'audio/mp4' : 'audio/mpeg')
             });
@@ -455,25 +453,38 @@
                 duration: +m.duracion || 0,
                 coverData: '',
                 blob,
-                added: Date.now() + added
+                added: previo ? previo.added : Date.now() + added
             };
             if (!t.duration) t.duration = await probe(blob);
             if (m.portada_archivo && imgs.has(m.portada_archivo)) t.coverData = await dataURL(imgs.get(m.portada_archivo));
             else if (m.portada) t.coverData = await toData(m.portada);
-            tracks.push(t);
+            if (!t.coverData && previo) t.coverData = previo.coverData;
+            if (previo) {
+                tracks[tracks.indexOf(previo)] = t;
+                arts.delete(id);
+                /* Si es el que está cargado y en pausa, carga ya la versión nueva */
+                if (st.cur === id && au.paused) {
+                    const pos = au.currentTime;
+                    if (curUrl) URL.revokeObjectURL(curUrl);
+                    curUrl = URL.createObjectURL(blob);
+                    au.src = curUrl;
+                    try { au.currentTime = pos } catch (e) {}
+                }
+            } else tracks.push(t);
             if (db) try {
                 await tx('readwrite', s => s.put(t))
             } catch (e) {
                 db = null;
                 toast('No se pudo guardar: durarán hasta cerrar la app', 4000)
             }
-            added++;
-            toast(`Importando ${added} de ${audios.length}…`, 60000);
+            if (previo) dup++;
+            else added++;
+            toast(`Importando ${added + dup} de ${audios.length}…`, 60000);
         }
         st.order = [];
         render();
         ui();
-        toast(`${added} audio${added!==1?'s':''} añadido${added!==1?'s':''}` + (dup ? ` · ${dup} ya estaba${dup>1?'n':''}` : ''));
+        toast(`${added} audio${added!==1?'s':''} añadido${added!==1?'s':''}` + (dup ? ` · ${dup} actualizado${dup>1?'s':''}` : ''));
     }
     async function remove(id) {
         tracks = tracks.filter(t => t.id !== id);
