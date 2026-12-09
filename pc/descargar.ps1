@@ -4,11 +4,16 @@
 #
 # Uso:  descargar.ps1               -> todos los sonidos de la lista
 #       descargar.ps1 -Limite 200   -> solo los 200 primeros
+#       descargar.ps1 -SinIgualar   -> sin igualar el volumen
+#
+# Igualado de volumen: con FFmpeg, dos pasadas de loudnorm a -14 LUFS
+# (pico máximo -1 dBTP), filtro de graves inaudibles (<30 Hz) y AAC a 256 kbps.
+# Si FFmpeg no está, se descarga solo la primera vez en pc\ffmpeg\.
 #
 # Si lo cancelas, lo ya descargado se queda en Descargas\the-fool-en-curso
 # y la siguiente vez no se vuelve a descargar.
 
-param([int]$Limite = 0)
+param([int]$Limite = 0, [switch]$SinIgualar)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -34,9 +39,72 @@ if ($Limite -gt 0 -and $Limite -lt $items.Count) { $items = @($items | Select-Ob
 Write-Host ("Lista: {0}  ({1} sonidos, se procesan {2})" -f $lista.Name, $total, $items.Count)
 Write-Host ''
 
+# ---------------------------------------------------------------------------
+# FFmpeg: buscarlo o descargarlo la primera vez
+# ---------------------------------------------------------------------------
+function Obtener-FFmpeg {
+    $local = Join-Path $PSScriptRoot 'ffmpeg\ffmpeg.exe'
+    if (Test-Path $local) { return $local }
+    $enPath = Get-Command ffmpeg.exe -ErrorAction SilentlyContinue
+    if ($enPath) { return $enPath.Source }
+
+    Write-Host 'Descargando FFmpeg (solo la primera vez, ~100 MB)...' -ForegroundColor Cyan
+    $zipFF = Join-Path $env:TEMP 'thefool-ffmpeg.zip'
+    $dirFF = Join-Path $env:TEMP 'thefool-ffmpeg'
+    try {
+        Invoke-WebRequest -Uri 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip' -OutFile $zipFF -UseBasicParsing -TimeoutSec 600
+        if (Test-Path $dirFF) { Remove-Item $dirFF -Recurse -Force }
+        Expand-Archive -Path $zipFF -DestinationPath $dirFF -Force
+        $exe = Get-ChildItem -Path $dirFF -Recurse -Filter 'ffmpeg.exe' | Select-Object -First 1
+        if (-not $exe) { throw 'no viene ffmpeg.exe en el zip' }
+        New-Item -ItemType Directory -Force -Path (Split-Path $local) | Out-Null
+        Copy-Item $exe.FullName $local -Force
+        Write-Host 'FFmpeg listo.' -ForegroundColor Cyan
+        Write-Host ''
+        return $local
+    } catch {
+        Write-Host ('No se pudo descargar FFmpeg: ' + $_.Exception.Message) -ForegroundColor Yellow
+        Write-Host 'Los audios se guardarán sin igualar el volumen.' -ForegroundColor Yellow
+        Write-Host ''
+        return $null
+    } finally {
+        Remove-Item $zipFF -Force -ErrorAction SilentlyContinue
+        Remove-Item $dirFF -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Ejecutar-FFmpeg($argumentos) {
+    $log = Join-Path $env:TEMP 'thefool-ffmpeg-log.txt'
+    Start-Process -FilePath $ffmpeg -ArgumentList $argumentos -NoNewWindow -Wait -RedirectStandardError $log | Out-Null
+    if (Test-Path $log) { return [IO.File]::ReadAllText($log) }
+    return ''
+}
+
+# Iguala el volumen de un audio: mide (pasada 1) y corrige (pasada 2)
+function Igualar($entrada, $salida) {
+    $af = 'highpass=f=30,loudnorm=I=-14:TP=-1:LRA=11'
+    $medida = Ejecutar-FFmpeg @('-hide_banner', '-nostdin', '-nostats', '-i', ('"' + $entrada + '"'), '-af', ($af + ':print_format=json'), '-f', 'null', '-')
+    $filtro = $af
+    $m = [regex]::Match($medida, '\{[^{}]*"input_i"[^{}]*\}')
+    if ($m.Success) {
+        $j = $m.Value | ConvertFrom-Json
+        if ("$($j.input_i)$($j.input_tp)$($j.input_thresh)" -notmatch 'inf') {
+            $filtro = $af + ':measured_I=' + $j.input_i + ':measured_TP=' + $j.input_tp + ':measured_LRA=' + $j.input_lra + ':measured_thresh=' + $j.input_thresh + ':offset=' + $j.target_offset + ':linear=true'
+        }
+    }
+    if (Test-Path $salida) { Remove-Item $salida -Force }
+    Ejecutar-FFmpeg @('-hide_banner', '-nostdin', '-nostats', '-y', '-i', ('"' + $entrada + '"'), '-vn', '-af', $filtro, '-ar', '44100', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', ('"' + $salida + '"')) | Out-Null
+    return ((Test-Path $salida) -and (Get-Item $salida).Length -gt 0)
+}
+
+$ffmpeg = $null
+if (-not $SinIgualar) { $ffmpeg = Obtener-FFmpeg }
+
 # Carpeta de trabajo que sobrevive a una cancelación
 $trabajo = Join-Path $descargas 'the-fool-en-curso'
 if (-not (Test-Path $trabajo)) { New-Item -ItemType Directory -Path $trabajo | Out-Null }
+$igualados = Join-Path $trabajo 'igualados'
+if (-not (Test-Path $igualados)) { New-Item -ItemType Directory -Path $igualados | Out-Null }
 
 # Recupera lo descargado por versiones anteriores que se cancelaron (carpetas en TEMP)
 $viejas = @(Get-ChildItem -Path $env:TEMP -Directory -Filter 'the-fool-*' -ErrorAction SilentlyContinue)
@@ -88,7 +156,20 @@ foreach ($m in $items) {
         Start-Sleep -Milliseconds 300
     }
 
-    $e = [ordered]@{ id = $id; titulo = [string]$m.titulo; autor = [string]$m.autor; duracion = $m.duracion; archivo = $archivo }
+    # Igualar volumen (se guarda aparte; si falla, se usa el original)
+    $origen = $trabajo
+    if ($ffmpeg) {
+        $igualado = Join-Path $igualados ($id + '.m4a')
+        if (-not ((Test-Path $igualado) -and (Get-Item $igualado).Length -gt 0)) {
+            Write-Host '   igualando volumen...' -ForegroundColor DarkGray
+            if (-not (Igualar (Join-Path $trabajo $archivo) $igualado)) {
+                Write-Host '   no se pudo igualar; se usa el original' -ForegroundColor Yellow
+            }
+        }
+        if ((Test-Path $igualado) -and (Get-Item $igualado).Length -gt 0) { $archivo = $id + '.m4a'; $origen = $igualados }
+    }
+
+    $e = [ordered]@{ id = $id; titulo = [string]$m.titulo; autor = [string]$m.autor; duracion = $m.duracion; archivo = $archivo; origen = $origen }
     $p = 'portada-' + $id + '.jpg'
     $pRuta = Join-Path $trabajo $p
     if (-not (Test-Path $pRuta) -and $m.portada) {
@@ -111,10 +192,10 @@ $empaquetar = Join-Path $env:TEMP ('thefool-zip-' + $sello)
 if (Test-Path $empaquetar) { Remove-Item $empaquetar -Recurse -Force }
 New-Item -ItemType Directory -Path $empaquetar | Out-Null
 foreach ($e in $biblio) {
-    Copy-Item (Join-Path $trabajo $e.archivo) $empaquetar
+    Copy-Item (Join-Path $e.origen $e.archivo) $empaquetar
     if ($e.portada_archivo) { Copy-Item (Join-Path $trabajo $e.portada_archivo) $empaquetar }
 }
-$json = ConvertTo-Json -InputObject @($biblio.ToArray()) -Depth 3
+$json = ConvertTo-Json -InputObject @($biblio | Select-Object * -ExcludeProperty origen) -Depth 3
 [IO.File]::WriteAllText((Join-Path $empaquetar 'biblioteca.json'), $json, (New-Object Text.UTF8Encoding $false))
 
 $zip = Join-Path $descargas ('the-fool-' + $sello + '.zip')
@@ -125,6 +206,7 @@ Remove-Item $empaquetar -Recurse -Force
 
 Write-Host ''
 Write-Host ("Listo: {0} audios en {1}" -f $biblio.Count, $zip) -ForegroundColor Green
+if ($ffmpeg) { Write-Host 'Volumen igualado a -14 LUFS.' -ForegroundColor Green }
 if ($fallos -gt 0) {
     Write-Host ("{0} no se pudieron descargar." -f $fallos) -ForegroundColor Yellow
     if ($caducados -gt 0) { Write-Host 'Parecen enlaces caducados: vuelve a pulsar el botón en TikTok (acepta exportarlos todos otra vez) y ejecuta esto; lo ya descargado no se repite.' }
