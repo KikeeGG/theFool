@@ -1,7 +1,7 @@
 /* the fool — service worker: guarda la app en caché para que abra sin conexión.
    Sube la versión de CACHE cada vez que cambies archivos de la app. */
 
-const CACHE = 'fool-v11';
+const CACHE = 'fool-v12';
 
 const ARCHIVOS = [
     './',

@@ -205,6 +205,7 @@ svg.i {
    -------------------------------------------------------------------------- */
 
 .player {
+    position: relative;
     margin-top: 22px;
     padding: 18px;
     border-radius: 24px;
@@ -366,25 +367,37 @@ svg.i {
    Lista de audios
    -------------------------------------------------------------------------- */
 
-.lhead {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 28px 2px 8px
+#lwrap {
+    margin-top: 32px
 }
 
-.lhead h3 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: center
+/* Contenedor de la lista: permite que el contador sobresalga de la esquina */
+.listbox {
+    position: relative
 }
 
-.lhead span {
-    color: var(--dim);
-    font-weight: 400;
-    margin-left: 6px
+/* Contador de audios, sobre la esquina superior derecha de la lista */
+.badge {
+    position: absolute;
+    z-index: 2;
+    top: -10px;
+    right: -6px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 24px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 3px #000, 0 0 14px rgba(255, 255, 255, .25)
+}
+
+.badge[hidden] {
+    display: none
 }
 
 .search {
@@ -500,6 +513,22 @@ svg.i {
 
 .del:active {
     background: rgba(255, 255, 255, .1)
+}
+
+/* X del reproductor: arriba a la derecha de la tarjeta */
+.pdel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2
+}
+
+.pdel[hidden] {
+    display: none
+}
+
+.np>div {
+    padding-right: 30px
 }
 
 .del.sure {
