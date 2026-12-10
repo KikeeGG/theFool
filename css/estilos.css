@@ -413,7 +413,7 @@ svg.i {
     position: absolute;
     z-index: 2;
     top: -10px;
-    right: -6px;
+    left: -6px;
     min-width: 24px;
     height: 24px;
     padding: 0 7px;
@@ -545,6 +545,44 @@ svg.i {
 
 .del:active {
     background: rgba(255, 255, 255, .1)
+}
+
+/* Borrado animado: la fila sale a la derecha y después se pliega */
+.row.saliendo {
+    overflow: hidden;
+    transform: translateX(110%);
+    opacity: 0;
+    transition: transform .22s cubic-bezier(.5, 0, .9, .4), opacity .22s, height .2s ease, padding .2s ease, border-color .2s
+}
+
+.row.plegada {
+    height: 0 !important;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-color: transparent
+}
+
+/* El audio actual sale del reproductor y entra el siguiente */
+.np {
+    transition: opacity .26s, transform .26s cubic-bezier(.3, 1.2, .5, 1)
+}
+
+.np.fuera {
+    opacity: 0;
+    transform: translateX(40px) scale(.96);
+    transition: opacity .2s, transform .2s ease-in
+}
+
+/* El botón Quitar aparece con un pequeño salto */
+.del.sure {
+    animation: salto .25s cubic-bezier(.3, 1.6, .5, 1)
+}
+
+@keyframes salto {
+    from {
+        transform: scale(.7)
+    }
 }
 
 /* X del reproductor: arriba a la derecha de la tarjeta */
