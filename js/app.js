@@ -592,9 +592,36 @@
     }
 
     /* Quitar el audio actual: si estaba sonando, pasa al siguiente */
-    $('#pDel').onclick = () => confirmar($('#pDel'), () => {
+    /* Animación de borrado: la fila sale hacia la derecha y se pliega */
+    function animarFila(id) {
+        return new Promise(fin => {
+            const fila = [...document.querySelectorAll('.row')].find(r => r.dataset.id === id);
+            if (!fila || matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+            fila.style.height = fila.offsetHeight + 'px';
+            fila.offsetHeight;
+            fila.classList.add('saliendo');
+            setTimeout(() => fila.classList.add('plegada'), 220);
+            setTimeout(fin, 440)
+        })
+    }
+
+    /* Animación del reproductor: el audio actual sale y entra el siguiente */
+    function animarReproductor() {
+        return new Promise(fin => {
+            const np = document.querySelector('.np');
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+            np.classList.add('fuera');
+            setTimeout(() => {
+                fin();
+                requestAnimationFrame(() => np.classList.remove('fuera'))
+            }, 260)
+        })
+    }
+
+    $('#pDel').onclick = () => confirmar($('#pDel'), async () => {
         const id = st.cur;
         if (!id) return;
+        await Promise.all([animarReproductor(), animarFila(id)]);
         if (!au.paused && tracks.length > 1) step(1);
         remove(id)
     });
@@ -603,7 +630,10 @@
         const d = e.target.closest('[data-del]');
         if (d) {
             e.stopPropagation();
-            confirmar(d, () => remove(d.dataset.del));
+            confirmar(d, async () => {
+                await animarFila(d.dataset.del);
+                remove(d.dataset.del)
+            });
             return
         }
         const r = e.target.closest('.row');
