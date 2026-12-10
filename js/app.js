@@ -306,6 +306,13 @@
         threshold: .15
     });
     io.observe($('#player'));
+    /* Calavera anclada arriba: aparece en la barra cuando la grande sale de la pantalla */
+    const ioLogo = new IntersectionObserver(es => {
+        document.querySelector('.bar').classList.toggle('fija', !es[0].isIntersecting)
+    }, {
+        rootMargin: '-60px 0px 0px 0px'
+    });
+    ioLogo.observe(document.querySelector('.logo'));
     $('#mUp').onclick = () => $('#player').scrollIntoView({
         behavior: 'smooth',
         block: 'center'
