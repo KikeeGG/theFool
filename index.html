@@ -60,6 +60,7 @@
 
         <!-- Reproductor -->
         <section class="player" id="player" aria-label="Reproductor">
+            <button class="del pdel" id="pDel" aria-label="Eliminar el audio actual" hidden><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button>
             <div class="np">
                 <img id="pImg" src="img/logo.jpg" alt="">
                 <div>
@@ -96,15 +97,14 @@
 
         <!-- Lista de audios -->
         <div id="lwrap">
-            <div class="lhead">
-                <h3>Audios<span id="count"></span></h3>
-            </div>
-
             <label class="search" id="search">
                 <input id="q" type="search" placeholder="Buscar audio o autor" autocomplete="off" aria-label="Buscar">
             </label>
 
-            <section class="list" id="list" aria-live="polite"></section>
+            <div class="listbox">
+                <span class="badge" id="count" hidden></span>
+                <section class="list" id="list" aria-live="polite"></section>
+            </div>
         </div>
 
         <!-- Pie -->

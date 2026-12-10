@@ -117,8 +117,8 @@
     const byId = id => tracks.find(t => t.id === id);
     
     function render() {
-        $('#count').textContent = tracks.length ? String(tracks.length) : '';
-        const W = $('#lwrap');
+        $('#count').textContent = String(tracks.length);
+        $('#count').hidden = !tracks.length;
         const L = $('#list');
         L.classList.toggle('paused', au.paused);
         if (!tracks.length) {
@@ -141,6 +141,7 @@
         $('#rep').classList.toggle('on', st.repeat !== 'off');
         $('#repOne').textContent = st.repeat === 'one' ? '1' : '';
         $('#pImg').classList.toggle('spin', !!t && !au.paused);
+        $('#pDel').hidden = !t;
         if (t) {
             const c = cover(t);
             $('#pImg').src = c;
@@ -566,20 +567,36 @@
         st.q = e.target.value;
         render()
     };
+    /* Botones X: primer toque pide confirmación (Quitar), segundo toque ejecuta */
+    function confirmar(boton, accion) {
+        if (boton.classList.contains('sure')) {
+            clearTimeout(boton._t);
+            boton.classList.remove('sure');
+            boton.innerHTML = X_ICON;
+            accion();
+            return
+        }
+        boton.classList.add('sure');
+        boton.textContent = 'Quitar';
+        boton._t = setTimeout(() => {
+            boton.classList.remove('sure');
+            boton.innerHTML = X_ICON
+        }, 3000)
+    }
+
+    /* Quitar el audio actual: si estaba sonando, pasa al siguiente */
+    $('#pDel').onclick = () => confirmar($('#pDel'), () => {
+        const id = st.cur;
+        if (!id) return;
+        if (!au.paused && tracks.length > 1) step(1);
+        remove(id)
+    });
+
     $('#list').addEventListener('click', e => {
         const d = e.target.closest('[data-del]');
         if (d) {
             e.stopPropagation();
-            if (d.classList.contains('sure')) remove(d.dataset.del);
-            else {
-                /* Primer toque: pide confirmación; segundo toque: elimina */
-                d.classList.add('sure');
-                d.textContent = 'Quitar';
-                setTimeout(() => {
-                    d.classList.remove('sure');
-                    d.innerHTML = X_ICON
-                }, 3000)
-            }
+            confirmar(d, () => remove(d.dataset.del));
             return
         }
         const r = e.target.closest('.row');
