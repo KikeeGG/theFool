@@ -1,7 +1,7 @@
 /* the fool — service worker: guarda la app en caché para que abra sin conexión.
    Sube la versión de CACHE cada vez que cambies archivos de la app. */
 
-const CACHE = 'fool-v13';
+const CACHE = 'fool-v14';
 
 const ARCHIVOS = [
     './',
@@ -13,6 +13,7 @@ const ARCHIVOS = [
     'js/app.js',
     'js/splash.js',
     'img/logo.jpg',
+    'img/logo.png',
     'img/fondo.jpg',
     'img/colmillos.png',
     'img/iconos/icon-192.png',
