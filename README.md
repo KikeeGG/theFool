@@ -1,8 +1,8 @@
 # the fool
 
-**the fool** es un reproductor de música personal para iPhone. Guarda los audios que tienes en favoritos de TikTok y te deja escucharlos sin conexión.
+[![Ver demo](https://img.shields.io/badge/Ver_demo-Pulsa_aqu%C3%AD-ffffff?style=for-the-badge&labelColor=000000)](https://kikeegg.github.io/theFool/)
 
-Abrir la app: <https://kikeegg.github.io/theFool/>
+**the fool** es un reproductor de música personal para iPhone. Guarda los audios que tienes en favoritos de TikTok y te deja escucharlos sin conexión.
 
 **Cómo funciona:** guardas sonidos en TikTok → el ordenador los descarga en un zip → importas el zip en la app.
 
